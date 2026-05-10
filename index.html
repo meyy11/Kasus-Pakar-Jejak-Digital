@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Pakar Jejak Digital</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --success: #16a34a;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 { color: #1e293b; font-size: 1.5rem; }
+        .case-box {
+            background: #eff6ff;
+            padding: 1rem;
+            border-left: 5px solid var(--primary);
+            margin: 1.5rem 0;
+            text-align: left;
+            font-style: italic;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .btn-post { background-color: var(--danger); color: white; }
+        .btn-draft { background-color: var(--warning); color: white; }
+        .btn-delete { background-color: var(--success); color: white; }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .expert-advice { font-weight: bold; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔍 Pakar Jejak Digital</h1>
+    <p>Evaluasi keputusanmu sebelum mengunggah konten.</p>
+
+    <div class="case-box">
+        <strong>Kasus:</strong><br>
+        "Saya ingin mengunggah video curhat yang menyinggung nama sekolah di TikTok."
+    </div>
+
+    <div class="options">
+        <button class="btn-post" onclick="showResult(1)">1. Langsung Post supaya Viral</button>
+        <button class="btn-draft" onclick="showResult(2)">2. Simpan di Draft & Pikirkan Lagi</button>
+        <button class="btn-delete" onclick="showResult(3)">3. Hapus & Ganti Konten Positif</button>
+    </div>
+
+    <div id="result">
+        <div id="feedback-text"></div>
+        <span class="expert-advice" id="expert-note"></span>
+    </div>
+</div>
+
+<script>
+    function showResult(choice) {
+        const resultDiv = document.getElementById('result');
+        const feedback = document.getElementById('feedback-text');
+        const expertNote = document.getElementById('expert-note');
+        
+        resultDiv.style.display = 'block';
+
+        if (choice === 1) {
+            resultDiv.style.backgroundColor = '#fee2e2';
+            resultDiv.style.color = '#991b1b';
+            feedback.innerHTML = "<strong>RISIKO TINGGI!</strong><br>Viral tidak selalu baik. Menyinggung institusi bisa berujung pada sanksi sekolah atau pelanggaran UU ITE.";
+            expertNote.innerText = "💡 Saran Pakar: Jejak digital sulit dihapus meski video sudah di-take down.";
+        } else if (choice === 2) {
+            resultDiv.style.backgroundColor = '#fef3c7';
+            resultDiv.style.color = '#92400e';
+            feedback.innerHTML = "<strong>KEPUTUSAN BIJAK.</strong><br>Memberi waktu untuk emosi mereda akan membantumu melihat dampak jangka panjang dari video tersebut.";
+            expertNote.innerText = "💡 Saran Pakar: Tidurlah dulu. Biasanya besok kamu akan bersyukur tidak mengunggahnya.";
+        } else if (choice === 3) {
+            resultDiv.style.backgroundColor = '#dcfce7';
+            resultDiv.style.color = '#166534';
+            feedback.innerHTML = "<strong>SANGAT TERPUJI!</strong><br>Kamu telah melindungi reputasi diri sendiri dan sekolah. Energi curhat lebih baik dialihkan ke karya kreatif.";
+            expertNote.innerText = "💡 Saran Pakar: Jejak digital yang positif adalah CV terbaikmu di masa depan.";
+        }
+    }
+</script>
+
+</body>
+  </html>
